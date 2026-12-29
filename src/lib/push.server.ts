@@ -1,5 +1,6 @@
 import { buildPushPayload } from "@block65/webcrypto-web-push";
 import { p256 } from "@noble/curves/nist.js";
+import { serverEnv } from "./env.server";
 import type { Broadcast } from "./push-schema";
 
 const DEFAULT_SITE = "https://rs-full.emulator4acc.workers.dev";
@@ -7,9 +8,9 @@ const base64Url = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes)).rep
 
 /** The site's notification signing keys, derived from one stored secret so both halves always match. */
 export async function vapidKeys() {
-  const seed = process.env["PUSH_VAPID_SEED"];
+  const seed = serverEnv("PUSH_VAPID_SEED");
   if (!seed) throw new Error("PUSH_VAPID_SEED is not configured");
-  const subject = (process.env["PUBLIC_SITE_URL"] || DEFAULT_SITE).replace(/\/+$/, "");
+  const subject = (serverEnv("PUBLIC_SITE_URL") || DEFAULT_SITE).replace(/\/+$/, "");
   const secret = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`dar-idtnaine-push:${seed}`)));
   return { subject, publicKey: base64Url(p256.getPublicKey(secret, false)), privateKey: base64Url(secret) };
 }
