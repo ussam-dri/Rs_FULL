@@ -44,11 +44,22 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+function syncCloudflareEnv(env: unknown) {
+  const cfEnv = (env ?? (globalThis as { __env__?: unknown }).__env__) as Record<string, unknown> | undefined;
+  if (!cfEnv || typeof cfEnv !== "object" || typeof process === "undefined" || !process.env) return;
+  for (const [key, value] of Object.entries(cfEnv)) {
+    if (typeof value === "string" && !process.env[key]) {
+      process.env[key] = value;
+    }
+  }
+}
+
 // Hosting compresses every response at the edge. Never compress a body (gzip, brotli,
 // CompressionStream) or set content-encoding here or in a server route: the body gets encoded
 // twice and renders garbled.
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    syncCloudflareEnv(env);
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);

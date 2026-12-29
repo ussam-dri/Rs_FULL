@@ -2,7 +2,7 @@ import { buildPushPayload } from "@block65/webcrypto-web-push";
 import { p256 } from "@noble/curves/nist.js";
 import type { Broadcast } from "./push-schema";
 
-const DEFAULT_SITE = "https://dar-idtnaine.lovable.app";
+const DEFAULT_SITE = "https://rs-full.emulator4acc.workers.dev";
 const base64Url = (bytes: Uint8Array) => btoa(String.fromCharCode(...bytes)).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
 
 /** The site's notification signing keys, derived from one stored secret so both halves always match. */
