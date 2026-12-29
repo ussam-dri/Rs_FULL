@@ -1,0 +1,241 @@
+alter table public.items add column needs_review boolean not null default false;
+alter table public.items add column review_note text;
+
+-- remove sample data
+delete from public.item_additive_groups where group_id = '20000000-0000-0000-0000-000000000001';
+delete from public.additive_groups where id = '20000000-0000-0000-0000-000000000001';
+delete from public.items where is_sample = true;
+delete from public.categories where id::text like '10000000-0000-0000-0000-%';
+
+update public.settings set phone = '+212674127941' where id = 1;
+
+insert into public.categories (id, name_fr, name_ar, name_en, sort_order) values
+  ('30000000-0000-0000-0000-000000000001', 'Petit-déjeuner', 'دار الفطور', 'Breakfast', 1),
+  ('30000000-0000-0000-0000-000000000002', 'Petit-déjeuner à la carte', 'الفطور حسب الاختيار', 'Breakfast à la carte', 2),
+  ('30000000-0000-0000-0000-000000000003', 'Salades', 'سلطة', 'Salads', 3),
+  ('30000000-0000-0000-0000-000000000004', 'Tradition marocaine', 'مأكولات مغربية', 'Moroccan tradition', 4),
+  ('30000000-0000-0000-0000-000000000005', 'Couscous', 'كسكس', 'Couscous', 5),
+  ('30000000-0000-0000-0000-000000000006', 'Burgers', 'برجر', 'Burgers', 6),
+  ('30000000-0000-0000-0000-000000000007', 'Tacos', 'طاكوس', 'Tacos', 7),
+  ('30000000-0000-0000-0000-000000000008', 'Pizzas', 'البيتزا', 'Pizzas', 8),
+  ('30000000-0000-0000-0000-000000000009', 'Desserts', 'تحلية', 'Desserts', 9),
+  ('30000000-0000-0000-0000-000000000010', 'Boissons chaudes', 'مشروبات ساخنة', 'Hot drinks', 10),
+  ('30000000-0000-0000-0000-000000000011', 'Jus frais', 'دار العصير', 'Fresh juices', 11),
+  ('30000000-0000-0000-0000-000000000012', 'Milkshakes', 'ميلك شيك', 'Milkshakes', 12),
+  ('30000000-0000-0000-0000-000000000013', 'Mojitos', 'موخيتو', 'Mojitos', 13),
+  ('30000000-0000-0000-0000-000000000014', 'Boissons gazeuses', 'مشروبات غازية', 'Soft drinks', 14),
+  ('30000000-0000-0000-0000-000000000015', 'Eaux minérales', 'مياه معدنية', 'Mineral water', 15);
+
+insert into public.items (category_id, sort_order, name_fr, description_fr, price, needs_review, review_note)
+select ('30000000-0000-0000-0000-0000000000' || lpad(v.cat::text, 2, '0'))::uuid, v.sort, v.name, v.descr, v.price, v.review is not null, v.review
+from (values
+  (1, 1, 'Matin Express', 'Soupe, boisson chaude au choix, 2 viennoiseries, jus d''orange', 29.00, null),
+  (1, 2, 'Morning', 'Soupe, boisson chaude au choix, jus d''orange, omelette western, pain, yaourt chia', 35.00, null),
+  (1, 3, 'Saveurs d''Agadir', 'Soupe, boisson chaude au choix, jus d''orange, omelette tomate, pain, miel, amlou, jben, huile d''olive', 39.00, null),
+  (1, 4, 'Tradition Fassi', 'Soupe, boisson chaude au choix, jus d''orange, oeuf à la khlii, jben, miel, huile d''olive, olives noires, yaourt, grains de chia', 39.00, null),
+  (1, 5, 'Healthy Vitalité', 'Soupe, boisson chaude au choix, jus d''orange, toast grillé avec jben, guacamole d''avocat, oeuf au plat, sésame, jambon, salade maison, yaourt grains de chia', 39.00, null),
+  (1, 6, 'Beldi', 'Soupe, boisson chaude au choix, jus d''orange, msemen, baghrir, harcha, beurre, amlou, miel, jben, olives noires, huile d''olive, salade de fruits', 39.00, null),
+  (2, 1, 'Oeufs au plat (3 pcs)', null, 15.00, null),
+  (2, 2, 'Omelette', null, 15.00, null),
+  (2, 3, 'Jben', null, 5.00, null),
+  (2, 4, 'Huile d''olive', null, 5.00, null),
+  (2, 5, 'Amlou', null, 5.00, null),
+  (2, 6, 'Miel', null, 4.00, null),
+  (2, 7, 'Guacamole d''avocat', null, 17.00, null),
+  (2, 8, 'Yaourt chia', null, 8.00, null),
+  (2, 9, 'Toast', null, 2.00, null),
+  (2, 10, 'Croissants (2 pcs)', null, 15.00, null),
+  (2, 11, 'Café ou thé', null, 10.00, null),
+  (2, 12, 'Pain', null, 3.00, null),
+  (2, 13, 'Olives noires', null, 5.00, null),
+  (2, 14, 'Edam', null, 12.00, null),
+  (2, 15, 'Jambon', null, 10.00, null),
+  (3, 1, 'Salade marocaine', 'Salade verte, tomate fraîche, poivrons, oignon, sauce huile d''olive', 24.00, null),
+  (3, 2, 'César revisitée', 'Salade verte, riz basmati, croûtons à l''ail, poulet grillé, fromage edam, tomate fraîche et cerises, anchois, sauce César', 39.00, null),
+  (3, 3, 'Niçoise maison', 'Salade verte, pomme de terre façon du chef, carottes râpées, haricots rouges, tomates cerises, oeuf dur, thon, concombre, radis, olives noires, sauce mayonnaise', 35.00, null),
+  (3, 4, 'Mexican', 'Riz basmati, poivrons mixtes, olive noire, maïs, thon, pickles d''oignons rouges, sésame, raisins secs, sauce moutarde-miel', 30.00, null),
+  (3, 5, 'Salade Dar Idtnayne', 'Salade mixte, pomme de terre façon du chef, haricots rouges, tomates cerises, oeuf dur, betterave, radis, crevettes, calamar, avocat, sésame, maïs, sauce mayonnaise', 49.00, null),
+  (3, 6, 'Salade Healthy', 'Salade verte, tomates cerises, maïs, poulet grillé, carottes râpées, oeuf dur, concombre, sésame, cerneaux de noix, chofan, amandes, raisins secs, graines de courge, dattes, sauce moutarde au miel', 49.00, 'Le mot "chofan" est écrit tel quel sur le menu : à vérifier.'),
+  (4, 1, 'Tajine kefta', 'Sauce tomate aux fines herbes, boulettes kefta, persil, oeufs (sur demande)', 48.00, null),
+  (4, 2, 'Tajine fruits de mer', 'Crevettes, calamar, moule, sauce tomate aux fines herbes, huile d''olive', 75.00, null),
+  (4, 3, 'Tajine bouzroug', 'Moule, sauce tomate aux fines herbes, persil, ail, huile d''olive', 45.00, null),
+  (4, 4, 'Tajine de boeuf maqfoul', 'Viande, pois chiche, aubergine frite, sésame, pommes frites', 75.00, null),
+  (4, 5, 'Tajine boeuf pruneaux amandes', 'Viande, amandes, pruneaux, sésame, pommes frites', 80.00, null),
+  (4, 6, 'Tajine poulet 1/4', 'Poulet deghmira (blanc et cuisse), olives vertes beldi, pommes frites', 45.00, null),
+  (4, 7, 'Pastilla poulet', 'Poulet émietté aux épices, compotée d''oignons aux oeufs, croquant d''amandes sucrées à la cannelle, feuilles de pastilla', 60.00, null),
+  (4, 8, 'Pastilla fruits de mer', 'Feuilles de pastilla, farce salée à base de crevettes, calamar, poisson blanc, vermicelle de riz, champignons noirs, citron confit', 85.00, null),
+  (5, 1, 'Couscous viande', 'Servi chaque vendredi', 39.00, 'Le menu indique "chaque vendredi" : rendez-le disponible seulement ce jour-là.'),
+  (5, 2, 'Couscous poulet', 'Servi chaque vendredi', 35.00, 'Le menu indique "chaque vendredi" : rendez-le disponible seulement ce jour-là.'),
+  (6, 1, 'Smash Classic', 'Pressé. Viande hachée marinée, fromage cheddar, cornichons, sauce épicée ou sauce BBQ', 29.00, null),
+  (6, 2, 'Smokey Burger', 'Salade verte, tomate fraîche, viande hachée marinée, fromage edam, pomme grillée, jambon de dinde, sauce smoke', 35.00, null),
+  (6, 3, 'Texas', 'Salade verte, viande hachée marinée, fromage cheddar, champignons de Paris grillés, sauce tapenade d''olive', 35.00, null),
+  (6, 4, 'Tandoori Chicken', 'Salade, tomate fraîche, filet de poulet tandoori, mozzarella, pickles d''oignons rouges, oignon rings, sauce menthe', 35.00, null),
+  (6, 5, 'Double Cheese', 'Double viande hachée, sauce maison, cheddar double, oignon grillé', 48.00, 'Un seul prix sur le menu (colonne 150 g) : à vérifier.'),
+  (6, 6, 'Chicken Fries', 'Escalope de poulet, salade verte, tomate fraîche, fromage cheddar, sauce BBQ', 35.00, null),
+  (7, 1, 'Tacos viande hachée', 'Servi avec frites. Viande hachée, frites, tomate grillée, oignons sautés, sauce fromagère, fromage, sauce maison', 33.00, null),
+  (7, 2, 'Tacos poulet', 'Servi avec frites. Poulet mariné, frites, tomate grillée, oignons sautés, sauce fromagère, fromage, sauce maison', 30.00, null),
+  (7, 3, 'Tacos Dar Idtnayne', 'Servi avec frites. Viande hachée, poulet mariné, frites, tomate grillée, oignons sautés, sauce fromagère, fromage, sauce maison', 49.00, 'Un seul prix sur le menu (colonne 150 g) : à vérifier.'),
+  (7, 4, 'Tacos fruits de mer', 'Servi avec frites. Crevettes, calamar, frites, tomate grillée, oignons sautés, sauce fromagère, fromage, sauce maison', 52.00, 'Un seul prix sur le menu (colonne 150 g) : à vérifier.'),
+  (8, 1, 'Margherita', 'Sauce tomate, mozzarella, basilic, huile d''olive, origan', 25.00, null),
+  (8, 2, 'Le Boucher', 'Sauce tomate, mozzarella, viande hachée, origan', 35.00, null),
+  (8, 3, 'Portofino', 'Sauce tomate, basilic, mozzarella, pickles d''oignons, poulet, câpre, origan', 32.00, null),
+  (8, 4, 'Half & Half', 'Moitié sauce tomate et viande hachée, moitié crème fraîche et poulet, mozzarella, champignons de Paris, origan', 35.00, null),
+  (8, 5, 'Océane', 'Crème fraîche, mozzarella, crevettes, calamar, origan', 42.00, null),
+  (8, 6, 'Mare Bianca', 'Crème fraîche, mozzarella, crevettes, champignons, origan', 39.00, null),
+  (8, 7, 'Tonno Capers', 'Sauce tomate, mozzarella, thon, câpres, origan', 32.00, null),
+  (8, 8, 'Fermière', 'Sauce blanche, mozzarella, poulet, champignons, origan', 30.00, null),
+  (8, 9, 'Quatre fromages', 'Sauce blanche, mozzarella, edam, fromage bleu, jben parfumé aux herbes, origan', 33.00, null),
+  (8, 10, 'Napolitaine', 'Mozzarella, sauce tomate, anchois, câpre, olives noires', 33.00, null),
+  (8, 11, 'Pizza au choix', null, 65.00, 'Prix en 30 cm seulement, ingrédients au choix non précisés sur le menu.'),
+  (9, 1, 'Crème brûlée catalane', null, 20.00, null),
+  (9, 2, 'Panna cotta framboise', null, 22.00, null),
+  (9, 3, 'Nougat glacé aux fruits secs', null, 24.00, null),
+  (9, 4, 'Salade de fruits à base d''orange', null, 20.00, null),
+  (10, 1, 'Espresso', null, 13.00, null),
+  (10, 2, 'Americano', null, 15.00, null),
+  (10, 3, 'Macchiato', null, 14.00, null),
+  (10, 4, 'Double espresso', null, 17.00, null),
+  (10, 5, 'Ristretto', null, 13.00, null),
+  (10, 6, 'Café crème', null, 14.00, null),
+  (10, 7, 'Cortado', null, 13.00, null),
+  (10, 8, 'Espresso Spanish', null, 18.00, null),
+  (10, 9, 'Chocolat chaud', null, 20.00, null),
+  (10, 10, 'Cappuccino vanille', null, 18.00, null),
+  (10, 11, 'Thé à la menthe', null, 12.00, null),
+  (10, 12, 'Verveine eau', null, 13.00, null),
+  (10, 13, 'Verveine lait', null, 13.00, null),
+  (10, 14, 'Affogato', 'Glace vanille, espresso', 22.00, null),
+  (10, 15, 'Latte vanille', null, 22.00, null),
+  (10, 16, 'Latte Spanish', null, 22.00, null),
+  (11, 1, 'Havana', 'Mangue, ananas, amande, fruits de la passion', 22.00, null),
+  (11, 2, 'Mango Passion', 'Mangue, fruits de la passion', 20.00, null),
+  (11, 3, 'Pineapple Mint', 'Ananas, orange, menthe', 20.00, null),
+  (11, 4, 'Strawberry Banana', 'Fraise, banane, lait', 20.00, null),
+  (11, 5, 'Avocado Nuts', 'Avocat, lait, amande, miel', 22.00, null),
+  (11, 6, 'Dar Tropical', 'Orange, ananas, mangue', 22.00, null),
+  (11, 7, 'Avocado Energy', 'Avocat, fruits secs, lait', 25.00, null),
+  (11, 8, 'Panaché 2 fruits', 'Au choix parmi les fruits disponibles', 18.00, null),
+  (11, 9, 'Panaché 3 fruits', 'Au choix parmi les fruits disponibles', 20.00, null),
+  (11, 10, 'Panaché 4 fruits', 'Au choix parmi les fruits disponibles', 22.00, null),
+  (11, 11, 'Mangue orange', null, 19.00, null),
+  (11, 12, 'Ananas orange', null, 20.00, null),
+  (11, 13, 'Banane orange', null, 17.00, null),
+  (11, 14, 'Fraise orange', null, 18.00, null),
+  (11, 15, 'Fraise lait', null, 17.00, null),
+  (11, 16, 'Fraise menthe citron', 'Fraise, menthe, citron, eau', 20.00, null),
+  (11, 17, 'Citron gingembre', 'Citron, gingembre, miel, eau', 20.00, null),
+  (11, 18, 'Orange pressée', null, 15.00, null),
+  (12, 1, 'Milkshake Strawberry', 'Fraise, lait, glace vanille', 30.00, null),
+  (12, 2, 'Milkshake Banana', 'Banane, lait, glace vanille', 30.00, null),
+  (12, 3, 'Milkshake Choco', 'Chocolat, lait, glace vanille', 30.00, null),
+  (12, 4, 'Milkshake Mango', 'Mangue, lait, glace vanille', 30.00, null),
+  (12, 5, 'Milkshake Avocado', 'Avocat, lait, glace vanille', 30.00, null),
+  (13, 1, 'Mojito classique', 'Menthe fraîche, citron vert, sucre de canne, eau gazeuse, glace pilée', 19.00, null),
+  (13, 2, 'Mojito fraise', 'Fraise, menthe fraîche, citron vert, sucre de canne, eau gazeuse, glace pilée', 22.00, null),
+  (13, 3, 'Mojito passion', 'Fruits de la passion, menthe fraîche, citron vert, sucre de canne, eau gazeuse, glace pilée', 22.00, null),
+  (13, 4, 'Mojito bleu curaçao', 'Bleu curaçao, menthe fraîche, citron vert, sucre de canne, eau gazeuse, glace pilée', 22.00, null),
+  (14, 1, 'Coca', null, 12.00, 'Écrit "Caoca" sur le menu : nom corrigé, à vérifier.'),
+  (14, 2, 'Hawaï', null, 12.00, null),
+  (14, 3, 'Sprite', null, 12.00, 'Écrit "Sprits" sur le menu : nom corrigé, à vérifier.'),
+  (14, 4, 'Schweppes citron', null, 13.00, null),
+  (14, 5, 'Poms', null, 12.00, 'Écrit "Pomms" sur le menu : nom corrigé, à vérifier.'),
+  (14, 6, 'Schweppes tonic', null, 13.00, null),
+  (14, 7, 'Coca Zero', null, 12.00, null),
+  (15, 1, 'Eau minérale 33 cl', null, 7.00, null),
+  (15, 2, 'Eau minérale 50 cl', null, 9.00, null),
+  (15, 3, 'Eau minérale 1,5 L', null, 12.00, null),
+  (15, 4, 'Oulmès 25 cl', null, 12.00, null),
+  (15, 5, 'Oulmès 1 L', null, 15.00, null)
+) as v(cat, sort, name, descr, price, review);
+
+-- Sizes
+insert into public.item_variants (item_id, name_fr, name_ar, name_en, price, sort_order)
+select i.id, v.vname, v.vname, v.vname, v.price, v.sort
+from (values
+  (6, 'Smash Classic', '100 g', 29.00, 1), (6, 'Smash Classic', '150 g', 39.00, 2),
+  (6, 'Smokey Burger', '100 g', 35.00, 1), (6, 'Smokey Burger', '150 g', 45.00, 2),
+  (6, 'Texas', '100 g', 35.00, 1), (6, 'Texas', '150 g', 45.00, 2),
+  (6, 'Tandoori Chicken', '100 g', 35.00, 1), (6, 'Tandoori Chicken', '150 g', 45.00, 2),
+  (6, 'Chicken Fries', '100 g', 35.00, 1), (6, 'Chicken Fries', '150 g', 45.00, 2),
+  (7, 'Tacos viande hachée', '100 g', 33.00, 1), (7, 'Tacos viande hachée', '150 g', 43.00, 2),
+  (7, 'Tacos poulet', '100 g', 30.00, 1), (7, 'Tacos poulet', '150 g', 39.00, 2),
+  (8, 'Margherita', '24 cm', 25.00, 1), (8, 'Margherita', '30 cm', 32.00, 2),
+  (8, 'Le Boucher', '24 cm', 35.00, 1), (8, 'Le Boucher', '30 cm', 45.00, 2),
+  (8, 'Portofino', '24 cm', 32.00, 1), (8, 'Portofino', '30 cm', 40.00, 2),
+  (8, 'Half & Half', '24 cm', 35.00, 1), (8, 'Half & Half', '30 cm', 45.00, 2),
+  (8, 'Océane', '24 cm', 42.00, 1), (8, 'Océane', '30 cm', 58.00, 2),
+  (8, 'Mare Bianca', '24 cm', 39.00, 1), (8, 'Mare Bianca', '30 cm', 49.00, 2),
+  (8, 'Tonno Capers', '24 cm', 32.00, 1), (8, 'Tonno Capers', '30 cm', 39.00, 2),
+  (8, 'Fermière', '24 cm', 30.00, 1), (8, 'Fermière', '30 cm', 40.00, 2),
+  (8, 'Quatre fromages', '24 cm', 33.00, 1), (8, 'Quatre fromages', '30 cm', 42.00, 2),
+  (8, 'Napolitaine', '24 cm', 33.00, 1), (8, 'Napolitaine', '30 cm', 42.00, 2),
+  (14, 'Coca', '25 cl', 12.00, 1), (14, 'Coca', '33 cl', 15.00, 2),
+  (14, 'Hawaï', '25 cl', 12.00, 1), (14, 'Hawaï', '33 cl', 15.00, 2),
+  (14, 'Sprite', '25 cl', 12.00, 1), (14, 'Sprite', '33 cl', 15.00, 2),
+  (14, 'Schweppes citron', '25 cl', 13.00, 1), (14, 'Schweppes citron', '33 cl', 17.00, 2),
+  (14, 'Poms', '25 cl', 12.00, 1), (14, 'Poms', '33 cl', 15.00, 2),
+  (14, 'Schweppes tonic', '25 cl', 13.00, 1), (14, 'Schweppes tonic', '33 cl', 17.00, 2),
+  (14, 'Coca Zero', '25 cl', 12.00, 1), (14, 'Coca Zero', '33 cl', 15.00, 2)
+) as v(cat, iname, vname, price, sort)
+join public.items i on i.name_fr = v.iname
+  and i.category_id = ('30000000-0000-0000-0000-0000000000' || lpad(v.cat::text, 2, '0'))::uuid;
+
+-- Add-on groups
+insert into public.additive_groups (id, name_fr, name_ar, name_en, min_select, max_select, sort_order) values
+  ('40000000-0000-0000-0000-000000000001', 'Extra', 'إضافات', 'Extras', 0, 7, 1),
+  ('40000000-0000-0000-0000-000000000002', 'Extra fruits secs', 'إضافة فواكه جافة', 'Extra dried fruits', 0, 6, 2),
+  ('40000000-0000-0000-0000-000000000003', 'Extra burger', 'إضافات البرجر', 'Burger extras', 0, 8, 3),
+  ('40000000-0000-0000-0000-000000000004', 'Extra tacos', 'إضافات الطاكوس', 'Tacos extras', 0, 8, 4),
+  ('40000000-0000-0000-0000-000000000005', 'Épicé ou normal', 'حار أو عادي', 'Spicy or normal', 1, 1, 0),
+  ('40000000-0000-0000-0000-000000000006', 'Sauce', 'الصلصة', 'Sauce', 1, 1, 0);
+
+insert into public.additives (group_id, name_fr, price, sort_order) values
+  ('40000000-0000-0000-0000-000000000001', 'Poulet', 10, 1),
+  ('40000000-0000-0000-0000-000000000001', 'Thon', 11, 2),
+  ('40000000-0000-0000-0000-000000000001', 'Crevettes', 15, 3),
+  ('40000000-0000-0000-0000-000000000001', 'Calamar', 14, 4),
+  ('40000000-0000-0000-0000-000000000001', 'Jambon', 10, 5),
+  ('40000000-0000-0000-0000-000000000001', 'Fromage edam', 12, 6),
+  ('40000000-0000-0000-0000-000000000001', 'Sauce', 3, 7),
+  ('40000000-0000-0000-0000-000000000002', 'Cerneaux de noix', 9, 1),
+  ('40000000-0000-0000-0000-000000000002', 'Amande', 9, 2),
+  ('40000000-0000-0000-0000-000000000002', 'Raisins secs', 5, 3),
+  ('40000000-0000-0000-0000-000000000002', 'Courge', 4, 4),
+  ('40000000-0000-0000-0000-000000000002', 'Sésame blanc', 4, 5),
+  ('40000000-0000-0000-0000-000000000002', 'Dattes', 5, 6),
+  ('40000000-0000-0000-0000-000000000003', 'Fromage cheddar', 3, 1),
+  ('40000000-0000-0000-0000-000000000003', 'Oeuf', 3, 2),
+  ('40000000-0000-0000-0000-000000000003', 'Jambon', 5, 3),
+  ('40000000-0000-0000-0000-000000000003', 'Sauce', 2, 4),
+  ('40000000-0000-0000-0000-000000000003', 'Frites', 8, 5),
+  ('40000000-0000-0000-0000-000000000003', 'Potatoes', 12, 6),
+  ('40000000-0000-0000-0000-000000000003', 'Oignons rings', 6, 7),
+  ('40000000-0000-0000-0000-000000000003', 'Steak (100 g)', 15, 8),
+  ('40000000-0000-0000-0000-000000000004', 'Fromage cheddar', 3, 1),
+  ('40000000-0000-0000-0000-000000000004', 'Oeuf', 3, 2),
+  ('40000000-0000-0000-0000-000000000004', 'Jambon', 5, 3),
+  ('40000000-0000-0000-0000-000000000004', 'Sauce', 2, 4),
+  ('40000000-0000-0000-0000-000000000004', 'Frites', 8, 5),
+  ('40000000-0000-0000-0000-000000000004', 'Potatoes', 12, 6),
+  ('40000000-0000-0000-0000-000000000004', 'Steak (100 g)', 15, 7),
+  ('40000000-0000-0000-0000-000000000004', 'Tacos gratiné', 10, 8),
+  ('40000000-0000-0000-0000-000000000005', 'Normal', 0, 1),
+  ('40000000-0000-0000-0000-000000000005', 'Épicé', 0, 2),
+  ('40000000-0000-0000-0000-000000000006', 'Sauce épicée', 0, 1),
+  ('40000000-0000-0000-0000-000000000006', 'Sauce BBQ', 0, 2);
+
+insert into public.item_additive_groups (item_id, group_id, sort_order)
+select i.id, m.gid::uuid, m.sort
+from public.items i
+join (values
+  ('30000000-0000-0000-0000-000000000003', '40000000-0000-0000-0000-000000000001', 1),
+  ('30000000-0000-0000-0000-000000000003', '40000000-0000-0000-0000-000000000002', 2),
+  ('30000000-0000-0000-0000-000000000006', '40000000-0000-0000-0000-000000000003', 2),
+  ('30000000-0000-0000-0000-000000000007', '40000000-0000-0000-0000-000000000005', 1),
+  ('30000000-0000-0000-0000-000000000007', '40000000-0000-0000-0000-000000000004', 2)
+) as m(cid, gid, sort) on i.category_id = m.cid::uuid;
+
+insert into public.item_additive_groups (item_id, group_id, sort_order)
+select i.id, '40000000-0000-0000-0000-000000000006'::uuid, 1
+from public.items i
+where i.category_id = '30000000-0000-0000-0000-000000000006'::uuid and i.name_fr = 'Smash Classic';
