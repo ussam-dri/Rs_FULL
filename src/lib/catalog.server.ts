@@ -1,10 +1,25 @@
 import { createClient } from "@supabase/supabase-js";
+import { serverEnv } from "./env.server";
 import { menuImagePath, offerImagePath } from "./menu-images";
 import type { Database } from "@/integrations/supabase/types";
 
+function publicSupabaseUrl(): string {
+  const url =
+    serverEnv("SUPABASE_URL") ||
+    serverEnv("VITE_SUPABASE_URL") ||
+    import.meta.env["VITE_SUPABASE_URL"];
+  if (!url) throw new Error("SUPABASE_URL is missing in Worker env.");
+  return url;
+}
+
 function publicClient() {
-  const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
-  return createClient<Database>(process.env["SUPABASE_URL"]!, key, {
+  const url = publicSupabaseUrl();
+  const key =
+    serverEnv("SUPABASE_PUBLISHABLE_KEY") ||
+    serverEnv("VITE_SUPABASE_PUBLISHABLE_KEY") ||
+    import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"];
+  if (!key) throw new Error("SUPABASE_PUBLISHABLE_KEY is missing in Worker env.");
+  return createClient<Database>(url, key, {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
     global: { fetch: (input, init) => {
       const headers = new Headers(init?.headers);
@@ -46,7 +61,7 @@ export async function readMenu() {
       if (path) {
         const url = urls.get(path);
         item.image_url = url ? new URL(url).pathname + new URL(url).search : null;
-        if (item.image_url) item.image_url = `${import.meta.env["VITE_SUPABASE_URL"]}${item.image_url}`;
+        if (item.image_url) item.image_url = `${publicSupabaseUrl()}${item.image_url}`;
       }
     }
   }
@@ -65,7 +80,7 @@ export async function readOfferImages(): Promise<Record<string, string>> {
   const out: Record<string, string> = {};
   for (const row of rows) {
     const url = urls.get(row.path);
-    if (url) out[row.id] = `${import.meta.env["VITE_SUPABASE_URL"]}${new URL(url).pathname}${new URL(url).search}`;
+    if (url) out[row.id] = `${publicSupabaseUrl()}${new URL(url).pathname}${new URL(url).search}`;
   }
   return out;
 }

@@ -11,7 +11,8 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "test:worker": "node scripts/test-worker.mjs"
   },
   "overrides": {
     "rolldown": "1.2.1",
