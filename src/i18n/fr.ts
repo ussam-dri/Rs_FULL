@@ -280,6 +280,46 @@ export const fr = {
       },
     ],
   },
+  terms: {
+    link: "Conditions d'utilisation",
+    title: "Conditions d'utilisation",
+    updated: "Dernière mise à jour : décembre 2026",
+    intro: "En accédant au site Dar Idtnaine ou en passant une commande, vous acceptez les présentes conditions d'utilisation.",
+    sections: [
+      {
+        heading: "1. Service et zone de livraison",
+        body: "Dar Idtnaine (Bensergao, Agadir) propose la commande en ligne de plats et boissons avec paiement en espèces à la livraison uniquement, dans la zone de livraison définie sur le site et selon nos horaires d'ouverture.",
+      },
+      {
+        heading: "2. Compte utilisateur",
+        body: "Vous êtes responsable de l'exactitude des informations fournies (nom, numéro de téléphone, adresse de livraison) et de la confidentialité de vos identifiants de connexion. Nous nous réservons le droit de suspendre tout compte en cas d'abus, de fausses commandes ou de non-respect des présentes conditions.",
+      },
+      {
+        heading: "3. Commandes, prix et disponibilité",
+        body: "Les prix affichés incluent les suppléments et formats choisis, auxquels s'ajoutent les frais de livraison indiqués avant la validation. Tous les prix sont confirmés par le serveur. Nous pouvons annuler ou modifier une commande en cas d'indisponibilité d'un article ou d'erreur manifeste.",
+      },
+      {
+        heading: "4. Paiement en espèces à la livraison",
+        body: "Aucune carte bancaire n'est acceptée ni enregistrée en ligne. Le paiement intégral s'effectue en espèces directement auprès du livreur lors de la remise de la commande.",
+      },
+      {
+        heading: "5. Confirmation par code PIN et remboursements",
+        body: "Nous restons pleinement responsables de votre commande jusqu'à sa remise confirmée. Avant de communiquer votre code PIN de confirmation au livreur, veuillez vérifier que votre commande est complète et conforme. Dès que vous donnez ce code PIN au livreur, la livraison est définitivement acceptée et Dar Idtnaine n'est plus responsable des remboursements, réclamations ou litiges liés à cette commande.",
+      },
+      {
+        heading: "6. Annulation",
+        body: "Une commande ne peut être annulée que tant qu'elle n'a pas encore été préparée ou prise en charge selon le statut affiché dans votre espace client.",
+      },
+      {
+        heading: "7. Modifications des conditions",
+        body: "Dar Idtnaine peut mettre à jour ces conditions à tout moment. Les modifications prennent effet dès leur publication sur cette page.",
+      },
+      {
+        heading: "8. Contact",
+        body: "Pour toute question relative à ces conditions, vous pouvez nous contacter par téléphone au numéro affiché sur la page d'accueil ou vous rendre à Dar Idtnaine, Bensergao, Agadir.",
+      },
+    ],
+  },
 };
 
 export type Dictionary = typeof fr;

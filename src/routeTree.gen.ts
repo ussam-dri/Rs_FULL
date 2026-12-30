@@ -19,6 +19,7 @@ import { Route as OffersRouteImport } from './routes/offers'
 import { Route as OrdersRouteImport } from './routes/orders'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AuthenticatedOwDashboardRouteImport } from './routes/_authenticated/ow.dashboard'
 import { Route as AuthenticatedOwDeliveryRouteImport } from './routes/_authenticated/ow.delivery'
 import { Route as AuthenticatedOwDelveryRouteImport } from './routes/_authenticated/ow.delvery'
@@ -72,6 +73,11 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedOwDashboardRoute =
   AuthenticatedOwDashboardRouteImport.update({
     id: '/ow/dashboard',
@@ -99,6 +105,7 @@ export interface FileRoutesByFullPath {
   '/orders': typeof OrdersRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/terms': typeof TermsRoute
   '/ow/dashboard': typeof AuthenticatedOwDashboardRoute
   '/ow/delivery': typeof AuthenticatedOwDeliveryRoute
   '/ow/delvery': typeof AuthenticatedOwDelveryRoute
@@ -113,6 +120,7 @@ export interface FileRoutesByTo {
   '/orders': typeof OrdersRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/terms': typeof TermsRoute
   '/ow/dashboard': typeof AuthenticatedOwDashboardRoute
   '/ow/delivery': typeof AuthenticatedOwDeliveryRoute
   '/ow/delvery': typeof AuthenticatedOwDelveryRoute
@@ -129,6 +137,7 @@ export interface FileRoutesById {
   '/orders': typeof OrdersRoute
   '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/terms': typeof TermsRoute
   '/_authenticated/ow/dashboard': typeof AuthenticatedOwDashboardRoute
   '/_authenticated/ow/delivery': typeof AuthenticatedOwDeliveryRoute
   '/_authenticated/ow/delvery': typeof AuthenticatedOwDelveryRoute
@@ -145,6 +154,7 @@ export interface FileRouteTypes {
     | '/orders'
     | '/privacy'
     | '/reset-password'
+    | '/terms'
     | '/ow/dashboard'
     | '/ow/delivery'
     | '/ow/delvery'
@@ -159,6 +169,7 @@ export interface FileRouteTypes {
     | '/orders'
     | '/privacy'
     | '/reset-password'
+    | '/terms'
     | '/ow/dashboard'
     | '/ow/delivery'
     | '/ow/delvery'
@@ -174,6 +185,7 @@ export interface FileRouteTypes {
     | '/orders'
     | '/privacy'
     | '/reset-password'
+    | '/terms'
     | '/_authenticated/ow/dashboard'
     | '/_authenticated/ow/delivery'
     | '/_authenticated/ow/delvery'
@@ -190,6 +202,7 @@ export interface RootRouteChildren {
   OrdersRoute: typeof OrdersRoute
   PrivacyRoute: typeof PrivacyRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  TermsRoute: typeof TermsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -264,6 +277,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/ow/dashboard': {
       id: '/_authenticated/ow/dashboard'
       path: '/ow/dashboard'
@@ -314,6 +334,7 @@ const rootRouteChildren: RootRouteChildren = {
   OrdersRoute: OrdersRoute,
   PrivacyRoute: PrivacyRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  TermsRoute: TermsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -282,4 +282,44 @@ export const en: Dictionary = {
       },
     ],
   },
+  terms: {
+    link: "Terms of Service",
+    title: "Terms of Service",
+    updated: "Last updated: December 2026",
+    intro: "By accessing the Dar Idtnaine website or placing an order, you agree to the following Terms of Service.",
+    sections: [
+      {
+        heading: "1. Service & Delivery Area",
+        body: "Dar Idtnaine (Bensergao, Agadir) offers online food and drink ordering with cash on delivery only, within the delivery zone shown on the website and during our operating hours.",
+      },
+      {
+        heading: "2. User Accounts",
+        body: "You are responsible for keeping your account details accurate (name, phone number, delivery address) and your login credentials secure. We may suspend accounts involved in abuse, fake orders, or violations of these terms.",
+      },
+      {
+        heading: "3. Orders, Pricing & Availability",
+        body: "Displayed prices include your selected sizes and extras, plus the delivery fee shown before checkout. Final totals are always calculated and confirmed server-side. We may cancel or adjust an order if an item is unavailable or if there is a clear pricing/stock error.",
+      },
+      {
+        heading: "4. Cash on Delivery",
+        body: "Online card payments are not collected or stored. Full payment must be made in cash directly to the delivery driver upon handover.",
+      },
+      {
+        heading: "5. Delivery PIN Confirmation & Refunds",
+        body: "We remain fully responsible for everything regarding your order until delivery is confirmed. Please inspect your order before giving your unique confirmation PIN to the driver. Once you provide the confirmation PIN, the order is permanently accepted as complete, and Dar Idtnaine is no longer responsible for refunds, claims, or disputes related to that order.",
+      },
+      {
+        heading: "6. Cancellations",
+        body: "Orders can only be cancelled while they are still eligible according to the status shown in your account before preparation or dispatch.",
+      },
+      {
+        heading: "7. Changes to These Terms",
+        body: "Dar Idtnaine may update these Terms of Service at any time. Changes take effect as soon as they are published on this page.",
+      },
+      {
+        heading: "8. Contact",
+        body: "For any questions regarding these Terms of Service, please call the phone number displayed on our home page or visit Dar Idtnaine in Bensergao, Agadir.",
+      },
+    ],
+  },
 };
