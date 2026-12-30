@@ -244,6 +244,42 @@ export const fr = {
     PHONE_AMBIGUOUS: "Plusieurs comptes utilisent ce numéro. Aucun compte n'a été modifié.",
     NOT_ALLOWED: "Action non autorisée.", INVALID_TRANSITION: "Cette commande a déjà changé de statut.",
   },
+  privacy: {
+    link: "Politique de confidentialité",
+    title: "Politique de confidentialité & Conditions de commande",
+    updated: "Dernière mise à jour : décembre 2026",
+    intro: "Chez Dar Idtnaine (Bensergao, Agadir), nous nous engageons à protéger vos données personnelles et à être transparents sur la confirmation des commandes, la livraison et les remboursements.",
+    sections: [
+      {
+        heading: "1. Données que nous collectons",
+        body: "Lorsque vous créez un compte ou passez une commande, nous collectons uniquement les informations nécessaires à la livraison et au suivi : votre nom, votre adresse e-mail, votre numéro de téléphone, votre langue préférée, votre adresse ou position GPS de livraison, l'historique de vos commandes et, si vous l'activez, votre abonnement aux notifications push. Si vous utilisez la connexion Google, nous recevons uniquement votre nom, votre e-mail et votre photo de profil de base.",
+      },
+      {
+        heading: "2. Utilisation de vos données et paiement",
+        body: "Vos données servent exclusivement à préparer vos commandes, assurer la livraison, vous notifier du statut de votre commande et améliorer notre service. Le paiement s'effectue uniquement en espèces à la livraison : nous ne collectons ni ne stockons aucune carte bancaire. Nous ne vendons jamais vos données à des tiers.",
+      },
+      {
+        heading: "3. Stockage, sécurité et droits",
+        body: "Vos données sont hébergées de manière sécurisée sur Supabase et notre application fonctionne sur Cloudflare Workers. L'accès aux commandes et aux profils est protégé par des règles strictes de sécurité. Vous pouvez demander la mise à jour ou la suppression de votre compte et de vos données personnelles à tout moment en nous contactant.",
+      },
+      {
+        heading: "4. Confirmation de commande et code PIN de livraison",
+        body: "Chaque commande de livraison est sécurisée par un code PIN de confirmation unique affiché dans votre espace client. Ce code PIN confirme que vous avez physiquement reçu votre commande et vérifié son contenu avec le livreur.",
+      },
+      {
+        heading: "5. Politique de remboursement et responsabilité",
+        body: "Nous assumons l'entière responsabilité de la qualité, de la conformité et du bon acheminement de votre commande jusqu'à sa remise confirmée. Si un article manque, est endommagé ou ne correspond pas à votre commande, veuillez nous contacter AVANT de communiquer le code PIN au livreur afin que nous puissions remplacer l'article ou ajuster le montant dû.",
+      },
+      {
+        heading: "6. Fin de responsabilité après remise du code PIN",
+        body: "Dès lors que vous communiquez le code PIN de confirmation au livreur, la commande est officiellement considérée comme livrée, vérifiée et acceptée dans son intégralité. À compter de cette confirmation, Dar Idtnaine n'est plus responsable des remboursements, réclamations ou litiges liés à la commande livrée.",
+      },
+      {
+        heading: "7. Contact",
+        body: "Pour toute question concernant votre vie privée, vos données personnelles ou une commande en cours, vous pouvez nous joindre directement par téléphone au numéro affiché sur la page d'accueil ou vous présenter à Dar Idtnaine, Bensergao, Agadir.",
+      },
+    ],
+  },
 };
 
 export type Dictionary = typeof fr;

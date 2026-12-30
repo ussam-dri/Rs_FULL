@@ -17,6 +17,7 @@ import { Route as CartRouteImport } from './routes/cart'
 import { Route as FavoritesRouteImport } from './routes/favorites'
 import { Route as OffersRouteImport } from './routes/offers'
 import { Route as OrdersRouteImport } from './routes/orders'
+import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as AuthenticatedOwDashboardRouteImport } from './routes/_authenticated/ow.dashboard'
 import { Route as AuthenticatedOwDeliveryRouteImport } from './routes/_authenticated/ow.delivery'
@@ -61,6 +62,11 @@ const OrdersRoute = OrdersRouteImport.update({
   path: '/orders',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResetPasswordRoute = ResetPasswordRouteImport.update({
   id: '/reset-password',
   path: '/reset-password',
@@ -91,6 +97,7 @@ export interface FileRoutesByFullPath {
   '/favorites': typeof FavoritesRoute
   '/offers': typeof OffersRoute
   '/orders': typeof OrdersRoute
+  '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/ow/dashboard': typeof AuthenticatedOwDashboardRoute
   '/ow/delivery': typeof AuthenticatedOwDeliveryRoute
@@ -104,6 +111,7 @@ export interface FileRoutesByTo {
   '/favorites': typeof FavoritesRoute
   '/offers': typeof OffersRoute
   '/orders': typeof OrdersRoute
+  '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/ow/dashboard': typeof AuthenticatedOwDashboardRoute
   '/ow/delivery': typeof AuthenticatedOwDeliveryRoute
@@ -119,6 +127,7 @@ export interface FileRoutesById {
   '/favorites': typeof FavoritesRoute
   '/offers': typeof OffersRoute
   '/orders': typeof OrdersRoute
+  '/privacy': typeof PrivacyRoute
   '/reset-password': typeof ResetPasswordRoute
   '/_authenticated/ow/dashboard': typeof AuthenticatedOwDashboardRoute
   '/_authenticated/ow/delivery': typeof AuthenticatedOwDeliveryRoute
@@ -134,6 +143,7 @@ export interface FileRouteTypes {
     | '/favorites'
     | '/offers'
     | '/orders'
+    | '/privacy'
     | '/reset-password'
     | '/ow/dashboard'
     | '/ow/delivery'
@@ -147,6 +157,7 @@ export interface FileRouteTypes {
     | '/favorites'
     | '/offers'
     | '/orders'
+    | '/privacy'
     | '/reset-password'
     | '/ow/dashboard'
     | '/ow/delivery'
@@ -161,6 +172,7 @@ export interface FileRouteTypes {
     | '/favorites'
     | '/offers'
     | '/orders'
+    | '/privacy'
     | '/reset-password'
     | '/_authenticated/ow/dashboard'
     | '/_authenticated/ow/delivery'
@@ -176,6 +188,7 @@ export interface RootRouteChildren {
   FavoritesRoute: typeof FavoritesRoute
   OffersRoute: typeof OffersRoute
   OrdersRoute: typeof OrdersRoute
+  PrivacyRoute: typeof PrivacyRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
 }
 
@@ -237,6 +250,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof OrdersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reset-password': {
       id: '/reset-password'
       path: '/reset-password'
@@ -292,6 +312,7 @@ const rootRouteChildren: RootRouteChildren = {
   FavoritesRoute: FavoritesRoute,
   OffersRoute: OffersRoute,
   OrdersRoute: OrdersRoute,
+  PrivacyRoute: PrivacyRoute,
   ResetPasswordRoute: ResetPasswordRoute,
 }
 export const routeTree = rootRouteImport

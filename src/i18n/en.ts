@@ -246,4 +246,40 @@ export const en: Dictionary = {
     PHONE_AMBIGUOUS: "Several accounts use this phone number. No account was changed.",
     NOT_ALLOWED: "This action is not allowed.", INVALID_TRANSITION: "This order has already changed status.",
   },
+  privacy: {
+    link: "Privacy Policy",
+    title: "Privacy Policy & Order Terms",
+    updated: "Last updated: December 2026",
+    intro: "At Dar Idtnaine (Bensergao, Agadir), we are committed to protecting your personal data and being fully transparent about order confirmations, delivery, and refunds.",
+    sections: [
+      {
+        heading: "1. Data We Collect",
+        body: "When you create an account or place an order, we collect only what is needed to prepare and deliver it: your name, email address, phone number, preferred language, delivery address or GPS location, order history, and—only if you opt in—your web push notification subscription. If you sign in with Google, we only receive your name, email, and basic profile information.",
+      },
+      {
+        heading: "2. How We Use Your Data & Payments",
+        body: "Your data is used strictly to process orders, coordinate delivery, send order status updates, and operate our service. All orders are cash on delivery only: we do not collect or store any credit/debit card details. We never sell your personal data to third parties.",
+      },
+      {
+        heading: "3. Storage, Security & Your Rights",
+        body: "Your data is securely stored on Supabase and our application runs on Cloudflare Workers. Access to orders, profiles, and roles is protected by strict access controls. You may request to update or delete your account and personal data at any time by contacting us.",
+      },
+      {
+        heading: "4. Order Confirmation & Delivery PIN",
+        body: "Every delivery order is protected by a unique confirmation PIN displayed in your account. Providing this PIN confirms that you have physically received your order and checked it with the delivery driver.",
+      },
+      {
+        heading: "5. Responsibility & Refunds Before Confirmation",
+        body: "We take full responsibility for everything regarding your order—preparation, accuracy, quality, and delivery—until handover is confirmed. If any item is missing, damaged, or incorrect, please inspect your order and contact us BEFORE giving the confirmation PIN to the driver so we can fix it, replace it, or adjust the amount owed.",
+      },
+      {
+        heading: "6. No Refunds After Giving the Confirmation PIN",
+        body: "Once you give the delivery confirmation PIN to the driver, the order is officially considered received, inspected, and accepted in full. After PIN confirmation is completed, Dar Idtnaine is no longer responsible for refunds, claims, or disputes related to that order.",
+      },
+      {
+        heading: "7. Contact",
+        body: "If you have any questions about your privacy, your data, or an active order, please contact us using the phone number listed on our home page or visit Dar Idtnaine in Bensergao, Agadir.",
+      },
+    ],
+  },
 };

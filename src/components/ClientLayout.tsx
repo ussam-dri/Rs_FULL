@@ -35,7 +35,7 @@ export function ClientLayout({ children, home = false }: { children: ReactNode; 
       </header>
       <PushPrompt />
       {children}
-      <footer className={cn("mx-auto hidden max-w-6xl items-center justify-between border-t px-8 py-8 text-xs text-muted-foreground md:flex", home && "mt-10")}><span>{t.app.name} · {t.app.city}</span><span>{t.home.cashOnly}</span></footer>
+      <footer className={cn("mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 border-t px-5 py-6 text-xs text-muted-foreground md:flex-row md:px-8 md:py-8", home && "mt-10")}><span>{t.app.name} · {t.app.city}</span><div className="flex flex-wrap items-center justify-center gap-4"><Link to="/privacy" className="underline underline-offset-4 hover:text-foreground">{t.privacy.link}</Link><span>{t.home.cashOnly}</span></div></footer>
       {count > 0 && path !== "/cart" && <Link to="/cart" className="fixed inset-x-4 bottom-21 z-40 mx-auto flex min-h-13 max-w-md items-center justify-between gap-3 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground shadow-lift lg:bottom-6"><span className="flex items-center gap-2"><PiShoppingBag size={20} aria-hidden="true" />{t.shop.viewCart}<span className="rounded-full bg-primary-foreground/20 px-2 py-0.5 text-xs">{count}</span></span><PiArrowRight size={18} className="rtl:rotate-180" aria-hidden="true" /></Link>}
       <InstallPrompt />
       <nav className="fixed inset-x-0 bottom-0 z-40 flex border-t bg-surface px-2 pb-[env(safe-area-inset-bottom)] shadow-lift lg:hidden" aria-label={t.nav.home}>
