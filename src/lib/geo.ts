@@ -1,14 +1,23 @@
 export type Coords = { lat: number; lng: number };
 
-/** Asks the browser for the current position once. Rejects with "denied" or "unavailable". */
+/** Asks the browser for the current position once, falling back to coarse accuracy if high accuracy times out. */
 export function getPosition(): Promise<Coords> {
   return new Promise((resolve, reject) => {
     if (typeof navigator === "undefined" || !("geolocation" in navigator)) { reject(new Error("unavailable")); return; }
-    navigator.geolocation.getCurrentPosition(
-      (p) => resolve({ lat: p.coords.latitude, lng: p.coords.longitude }),
-      (e) => reject(new Error(e.code === e.PERMISSION_DENIED ? "denied" : "unavailable")),
-      { enableHighAccuracy: true, timeout: 15_000, maximumAge: 0 },
-    );
+    const fail = (e: GeolocationPositionError) => reject(new Error(e.code === e.PERMISSION_DENIED ? "denied" : "unavailable"));
+    const onSuccess = (p: GeolocationPosition) => resolve({ lat: p.coords.latitude, lng: p.coords.longitude });
+    try {
+      navigator.geolocation.getCurrentPosition(
+        onSuccess,
+        (e) => {
+          if (e.code === e.PERMISSION_DENIED) { fail(e); return; }
+          navigator.geolocation.getCurrentPosition(onSuccess, fail, { enableHighAccuracy: false, timeout: 10_000, maximumAge: 60_000 });
+        },
+        { enableHighAccuracy: true, timeout: 8_000, maximumAge: 30_000 },
+      );
+    } catch {
+      reject(new Error("unavailable"));
+    }
   });
 }
 

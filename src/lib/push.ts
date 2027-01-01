@@ -26,7 +26,7 @@ export async function enablePush(getKey: () => Promise<{ key: string }>, save: (
   try {
     const permission = status === "granted" ? "granted" : await Notification.requestPermission();
     if (permission !== "granted") return "denied";
-    const registration = await navigator.serviceWorker.register("/push-sw.js");
+    const registration = await navigator.serviceWorker.register("/push-sw.js", { scope: "/", updateViaCache: "none" });
     await navigator.serviceWorker.ready;
     const { key } = await getKey();
     let subscription = await registration.pushManager.getSubscription();
