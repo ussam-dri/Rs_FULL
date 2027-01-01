@@ -30,16 +30,24 @@ function createSupabaseFetch(supabaseKey: string): typeof fetch {
  */
 export const requireSupabaseAuthCf = createMiddleware({ type: "function" }).server(
   async ({ next }) => {
-    const SUPABASE_URL = serverEnv("SUPABASE_URL") || serverEnv("VITE_SUPABASE_URL");
+    const SUPABASE_URL =
+      serverEnv("SUPABASE_URL") ||
+      serverEnv("VITE_SUPABASE_URL") ||
+      import.meta.env["VITE_SUPABASE_URL"];
     const SUPABASE_PUBLISHABLE_KEY =
-      serverEnv("SUPABASE_PUBLISHABLE_KEY") || serverEnv("VITE_SUPABASE_PUBLISHABLE_KEY");
+      serverEnv("SUPABASE_PUBLISHABLE_KEY") ||
+      serverEnv("VITE_SUPABASE_PUBLISHABLE_KEY") ||
+      import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"];
 
     if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
+      const cfEnv = (globalThis as { __env__?: Record<string, unknown> }).__env__;
       const missing = [
         ...(!SUPABASE_URL ? ["SUPABASE_URL"] : []),
         ...(!SUPABASE_PUBLISHABLE_KEY ? ["SUPABASE_PUBLISHABLE_KEY"] : []),
       ];
-      throw new Error(`Missing Supabase environment variable(s): ${missing.join(", ")}.`);
+      throw new Error(
+        `Missing Supabase environment variable(s): ${missing.join(", ")} (runtime keys: ${cfEnv ? Object.keys(cfEnv).join(",") || "none" : "no __env__"}).`,
+      );
     }
 
     const request = getRequest();
