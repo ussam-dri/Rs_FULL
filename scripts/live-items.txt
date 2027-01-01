@@ -1,0 +1,117 @@
+Beldi | Beldi | 597f2456-f9a8-4b31-93c3-944779fe3bde
+Beldi | Healthy Vitalité | fb8bbf15-30fd-45d5-90a0-3153091b45f8
+Beldi | Matin Express | f6d521c1-532f-4514-acfd-a8828c06face
+Beldi | Morning | 23d09b77-c6d5-4a75-bd4e-a76deb587908
+Beldi | Saveurs d'Agadir | 969a50d2-084f-42c0-9101-8d97ced8b99f
+Beldi | Tradition Fassi | 4ec76710-6e63-4d87-b49e-56bf2c6bf555
+Chicken Fries | Chicken Fries | 653f973f-581e-4eed-ba9b-84aaf65204b5
+Chicken Fries | Double Cheese | 3172dfa5-392d-4072-aa06-83092c497487
+Chicken Fries | Smash Classic | 62e6aa22-b3c8-4758-ab67-489a63201cb0
+Chicken Fries | Smokey Burger | 902fe8c1-a81c-4ea6-b71c-a8570598b4f2
+Chicken Fries | Tandoori Chicken | 0475d335-b1a0-495a-ae9d-4286a482de56
+Chicken Fries | Texas | 1c650081-0937-4cd0-8d5d-10efd07d89bb
+Coca Zero | Coca | aefc1424-39b2-4213-9d3d-f3d023cec270
+Coca Zero | Coca Zero | 17c35361-2ad0-45c9-a13c-c9f0f9078144
+Coca Zero | Hawaï | ad95ab8b-78d7-45cf-a645-8a7ab6bf6218
+Coca Zero | Poms | aefc135f-eeda-4bcb-83b7-417916efe045
+Coca Zero | Schweppes citron | 72745a14-519a-4b13-9e61-05453f41624f
+Coca Zero | Schweppes tonic | 3eab21de-62ff-4b8e-af01-96f5babcc331
+Coca Zero | Sprite | 2bae79a5-3501-4612-9480-53a07a1bf4fc
+Couscous poulet | Couscous poulet | f3b79a3c-4237-4982-a659-c0d112f87af4
+Couscous poulet | Couscous viande | 78106295-23b6-479d-bf1c-3c54c7358f6f
+Jambon | Amlou | 33dfda7b-4eda-452e-bbb7-cc8c87ad1831
+Jambon | Café ou thé | 0c15286b-885b-41b4-be09-f3df7dd46daf
+Jambon | Croissants (2 pcs) | 2a3305fe-4ff2-4093-a1b0-ea3e428bf460
+Jambon | Edam | 68546499-500c-4d75-a3b9-1cf7640a768e
+Jambon | Guacamole d'avocat | 6a479ad7-12e9-4b9b-af6a-d2407736f63b
+Jambon | Huile d'olive | 12ba3abb-6321-403e-b728-b72aa674c4f6
+Jambon | Jambon | 0933f591-c85b-4ea1-8839-9d867efc28e5
+Jambon | Jben | a8b26472-57f4-4506-996d-a3341d310b39
+Jambon | Miel | b89f675b-54d4-44c1-ae6b-a09552155b7b
+Jambon | Oeufs au plat (3 pcs) | 03d8bbf8-295c-4b24-8584-35e535fbc795
+Jambon | Olives noires | af5857cb-0a56-40cc-92cc-e4a095ab7509
+Jambon | Omelette | f7991107-87d7-4b3d-9ba8-98ee7b608f31
+Jambon | Pain | 26eec50f-e6d4-409f-b3da-3b061e9b63bc
+Jambon | Toast | 07edb82e-d733-473a-8f5e-4ca5ecc1dad5
+Jambon | Yaourt chia | d837fc49-efdf-46a0-99b5-a7242e9d5ad7
+Latte Spanish | Affogato | 4f3987d8-c16d-4394-9b2d-a76d61ece705
+Latte Spanish | Americano | 10967c96-9c5c-47ee-9f5c-c03c3029db31
+Latte Spanish | Café crème | c6756190-0b08-42f9-bafa-2cedd72bf643
+Latte Spanish | Cappuccino vanille | 650235e5-83ca-44d2-b39b-18f9a4eec3e2
+Latte Spanish | Chocolat chaud | d50c554a-0f3a-4a9b-bb28-1e89e611ece5
+Latte Spanish | Cortado | 36d7abd6-c39b-4f93-a570-48cd185b60ae
+Latte Spanish | Double espresso | fcf3767b-4d8e-47cd-9757-ba01d2b376c3
+Latte Spanish | Espresso | 0413e19a-5cb1-4409-a920-038c93c8abf7
+Latte Spanish | Espresso Spanish | 4ae8776b-3259-494a-a032-32f4659db054
+Latte Spanish | Latte Spanish | a14b9786-5919-4d71-9d3d-6c4000ccb2fb
+Latte Spanish | Latte vanille | 5a2a18fc-fd7d-4f1e-811f-8fea2050a55c
+Latte Spanish | Macchiato | 3175e271-8372-4e45-bb32-0183e9ae3c6a
+Latte Spanish | Ristretto | d42d6ba3-f0b3-4474-ab36-1ed7ddc642fb
+Latte Spanish | Thé à la menthe | 092fca63-202a-4041-96b0-2a079957f87c
+Latte Spanish | Verveine eau | 15ecfd8b-da42-486a-97bb-3274a96110e6
+Latte Spanish | Verveine lait | b2a98c42-5cb8-4f8a-afde-62110b2c702a
+Milkshake Avocado | Milkshake Avocado | 0af10d0e-be1a-49dc-8361-b37a47098b7c
+Milkshake Avocado | Milkshake Banana | 4e7409e5-ee6d-4fb6-bc19-a5d16d59126e
+Milkshake Avocado | Milkshake Choco | 28c6373f-df85-450f-a2e8-66c01fbe2294
+Milkshake Avocado | Milkshake Mango | 1a288b7b-99fe-4717-a91e-9443290f24df
+Milkshake Avocado | Milkshake Strawberry | bc5bef45-f30d-41fb-b9e5-0da8c92ce67c
+Mojito bleu curaçao | Mojito bleu curaçao | 333469de-9fd8-4546-a104-11e9d072904b
+Mojito bleu curaçao | Mojito classique | 72df3ba1-471f-445e-9720-f1206a86afc9
+Mojito bleu curaçao | Mojito fraise | 8e650649-2ba6-4d2f-868c-9562fcb5f8e8
+Mojito bleu curaçao | Mojito passion | 176958bd-b55f-4254-a197-7644cd7d2d53
+Orange pressée | Ananas orange | 1903faa6-7b78-4aa8-8360-4b945205514c
+Orange pressée | Avocado Energy | 1b840b48-6ba2-46ef-bebe-df2807999436
+Orange pressée | Avocado Nuts | 2af9e2f7-c919-4ee9-b53a-073952ad8c07
+Orange pressée | Banane orange | eddfc7e8-1dbb-409c-98c7-5298cff8afff
+Orange pressée | Citron gingembre | 792e8cd0-e28f-457d-80dc-c5d3a4ade420
+Orange pressée | Dar Tropical | 0a605c10-46c2-4d44-b69e-5cae33d633c4
+Orange pressée | Fraise lait | 74ebd064-53ba-4b60-b55b-241275102328
+Orange pressée | Fraise menthe citron | 7193d862-3a4f-43b4-a6b9-a1bf6c9bdba3
+Orange pressée | Fraise orange | 98364ff6-e5f3-4b24-8b7f-72012ba85031
+Orange pressée | Havana | 3744a84c-f6c5-4049-ab22-ec40969bdafe
+Orange pressée | Mango Passion | 35dcf336-0f70-4103-8a72-0b32175c28de
+Orange pressée | Mangue orange | 17f7e275-f425-4df3-9b8e-6aa848ff55cf
+Orange pressée | Orange pressée | f665a924-b03c-45ca-ad40-f9127e814e7f
+Orange pressée | Panaché 2 fruits | cde50bce-3413-4a6c-b8ee-cc6815966fd9
+Orange pressée | Panaché 3 fruits | a7f7b691-32de-4380-8c06-bff85f7e1412
+Orange pressée | Panaché 4 fruits | 8849a839-f414-48c6-a17f-c9f3b2ccfb95
+Orange pressée | Pineapple Mint | 30c1d857-541d-40fa-8b52-6edcd444cd5b
+Orange pressée | Strawberry Banana | a85b976e-fccb-42c5-849d-2523f020f0bd
+Oulmès 1 L | Eau minérale 1,5 L | 2689043d-a212-4407-af7b-fb87dcadb55a
+Oulmès 1 L | Eau minérale 33 cl | ef63b1b4-f793-4183-8941-66e6da5cac66
+Oulmès 1 L | Eau minérale 50 cl | 49242f7e-566c-44b5-94b7-321b31148890
+Oulmès 1 L | Oulmès 1 L | 20c02fe4-a42e-4299-9df3-454d6bfc2109
+Oulmès 1 L | Oulmès 25 cl | 22e54b21-682e-490d-ab70-927e0f25f941
+Pastilla fruits de mer | Pastilla fruits de mer | 6b61315d-194f-4c67-8590-136a061bdf78
+Pastilla fruits de mer | Pastilla poulet | 9f4b90ae-e490-400c-a835-c4073b9956a3
+Pastilla fruits de mer | Tajine boeuf pruneaux amandes | 317b56e0-5e30-4121-99b9-6a418c12881c
+Pastilla fruits de mer | Tajine bouzroug | 63d54c2d-6367-4355-b15d-5bde412b049e
+Pastilla fruits de mer | Tajine de boeuf maqfoul | 557bd290-479f-48ed-8f5f-02d99b03551e
+Pastilla fruits de mer | Tajine fruits de mer | 3dc632db-617a-47bf-a83f-20e008c5ff65
+Pastilla fruits de mer | Tajine kefta | de2772d9-4622-4e8c-8fc8-f92312c15280
+Pastilla fruits de mer | Tajine poulet 1/4 | 8fbd084a-7369-4ea1-ab8b-5cdcccabaafd
+Pizza au choix | Fermière | aa7990af-1be1-4fa8-9fa4-0c4eefe575b6
+Pizza au choix | Half & Half | 7fdf6718-52fd-4127-b554-8c26f34baf0e
+Pizza au choix | Le Boucher | a39fb762-d201-4308-bec5-d8ffd1ea90f9
+Pizza au choix | Mare Bianca | 4f0b96e9-6123-44d0-bfd7-cb37b933bfad
+Pizza au choix | Margherita | 998e9eb9-1f46-4a97-a69e-a6cc5136bc81
+Pizza au choix | Napolitaine | 04cf31b5-37d0-4674-b869-fdeb43ad8fb5
+Pizza au choix | Océane | f759a094-50f2-42e0-8d5f-a86a0c3fabea
+Pizza au choix | Pizza au choix | f1fa4b0e-bea6-462b-97e8-993d902a0ae7
+Pizza au choix | Portofino | 901bd2f6-d116-4272-b15d-7314ce5ac69e
+Pizza au choix | Quatre fromages | 1eefc265-3762-497d-ba4b-c4c8330139a3
+Pizza au choix | Tonno Capers | dfeaf62a-357c-4601-a92a-6f76af089b45
+Salade de fruits à base d'orange | Crème brûlée catalane | fcfffd4d-7a7f-4d22-9893-337dcec7e3a3
+Salade de fruits à base d'orange | Nougat glacé aux fruits secs | 1d0760e1-f1d3-4c5e-8de1-dea3833b7b5b
+Salade de fruits à base d'orange | Panna cotta framboise | ad7ac770-085b-415c-b341-2c7ffe69f0fa
+Salade de fruits à base d'orange | Salade de fruits à base d'orange | f7a48889-abf1-4136-9198-382a22622e61
+Salade Healthy | César revisitée | a2515500-41d5-4c59-a7bd-0af1ea83faa4
+Salade Healthy | Mexican | 205a7eaf-b733-4450-b2c1-93a0aac1256b
+Salade Healthy | Niçoise maison | 58a86d59-139a-443e-a065-131c6dfdc237
+Salade Healthy | Salade Dar Idtnayne | 45ed7773-bd8f-44cc-a533-66b959d6df61
+Salade Healthy | Salade Healthy | 0c539c73-9132-4df5-8115-f6778eb23ac5
+Salade Healthy | Salade marocaine | 5a3be4e7-aa2c-4a7a-805d-9fca8943cf98
+Tacos fruits de mer | Tacos Dar Idtnayne | 7293e02e-3e52-4b9d-bff5-d6392b754f1a
+Tacos fruits de mer | Tacos fruits de mer | c691b018-444b-4215-a210-8cf6e8bb7d28
+Tacos fruits de mer | Tacos poulet | 426c2c56-5384-47b7-8301-d14674c8a07d
+Tacos fruits de mer | Tacos viande hachée | 589586a8-7de1-413b-b020-8348ed95f2c3

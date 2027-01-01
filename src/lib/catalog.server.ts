@@ -1,4 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
+import { DEFAULT_MENU_IMAGES } from "./default-menu-images";
 import { serverEnv } from "./env.server";
 import { menuImagePath, offerImagePath } from "./menu-images";
 import type { Database } from "@/integrations/supabase/types";
@@ -63,6 +64,11 @@ export async function readMenu() {
         item.image_url = url ? new URL(url).pathname + new URL(url).search : null;
         if (item.image_url) item.image_url = `${publicSupabaseUrl()}${item.image_url}`;
       }
+    }
+  }
+  for (const item of items) {
+    if (!item.image_url && DEFAULT_MENU_IMAGES[item.id]) {
+      item.image_url = DEFAULT_MENU_IMAGES[item.id];
     }
   }
   return { categories, items, variants, groups, additives, itemGroups };
