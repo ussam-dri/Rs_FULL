@@ -44,7 +44,7 @@ export async function vapidKeys() {
 export async function saveSubscription(sub: { endpoint: string; p256dh: string; auth: string }) {
   const supabaseAdmin = pushAdminClient();
   const { error } = await supabaseAdmin.from("push_subscriptions").upsert({ ...sub, last_seen_at: new Date().toISOString() }, { onConflict: "endpoint" });
-  if (error) throw new Error("Could not save the subscription");
+  if (error) throw new Error(`Could not save the subscription: ${error.code ?? ""} ${error.message}`.trim());
 }
 
 export async function broadcastOverview() {
@@ -53,7 +53,7 @@ export async function broadcastOverview() {
     supabaseAdmin.from("push_subscriptions").select("id", { count: "exact", head: true }),
     supabaseAdmin.from("notification_broadcasts").select("id,title,body,url,recipients,sent_count,failed_count,created_at").order("created_at", { ascending: false }).order("id").limit(10),
   ]);
-  if (count.error || history.error) throw new Error("Could not load notifications");
+  if (count.error || history.error) throw new Error(`Could not load notifications: ${count.error?.message || history.error?.message}`);
   return { subscribers: count.count ?? 0, history: history.data };
 }
 
