@@ -31,7 +31,11 @@ function pushAdminClient() {
 /** The site's notification signing keys, derived from one stored secret so both halves always match. */
 export async function vapidKeys() {
   const seed = serverEnv("PUSH_VAPID_SEED");
-  if (!seed) throw new Error("PUSH_VAPID_SEED is not configured");
+  if (!seed) {
+    const cfEnv = (globalThis as { __env__?: Record<string, unknown> }).__env__;
+    const keys = cfEnv ? Object.keys(cfEnv).join(",") || "none" : "no __env__";
+    throw new Error(`PUSH_VAPID_SEED is not configured (runtime keys: ${keys})`);
+  }
   const subject = (serverEnv("PUBLIC_SITE_URL") || DEFAULT_SITE).replace(/\/+$/, "");
   const secret = new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`dar-idtnaine-push:${seed}`)));
   return { subject, publicKey: base64Url(p256.getPublicKey(secret, false)), privateKey: base64Url(secret) };
